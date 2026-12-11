@@ -1,0 +1,44 @@
+import Link from "next/link";
+
+export default function ProductCard({ product }) {
+  return (
+    <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-md transition">
+
+      {/* Product Image */}
+      <Link href={`/product/${product.id}`}>
+        <div className="w-full h-[200px] overflow-hidden bg-white rounded-lg">
+          <img
+            src={product.image}
+            alt={product.name}
+            className="w-full h-full object-contain"
+          />
+        </div>
+      </Link>
+
+      {/* Product Details */}
+      <Link href={`/product/${product.id}`}>
+        <h3 className="text-base font-semibold text-gray-800 mt-2 hover:text-blue-700">
+          {product.name}
+        </h3>
+      </Link>
+
+      <p className="text-sm text-gray-500 mt-1">
+        {product.brand}
+      </p>
+
+      <div className="flex items-center justify-between mt-3">
+        <span className="text-lg font-bold text-blue-700">
+          ₹{product.price}
+        </span>
+
+        <span className="text-sm text-yellow-600">
+          ★ {product.rating}
+        </span>
+      </div>
+
+      <button className="w-full bg-blue-700 hover:bg-blue-800 text-white py-2.5 rounded-lg mt-4 text-sm font-semibold transition">
+        Add to Cart
+      </button>
+    </div>
+  );
+}
