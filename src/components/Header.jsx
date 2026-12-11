@@ -3,25 +3,26 @@
 
 import { useState } from "react";
 import { ShoppingCart, UserRound } from "lucide-react";
+import Link from "next/link";
+import { useCart } from "@/context/CartContext";
 
 export default function Header() {
   const [search, setSearch] = useState("");
+  const { totalItems } = useCart();
 
   return (
     <header className="w-full bg-blue-700 text-white shadow-md">
-
       <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
 
         <div className="min-h-[76px] flex items-center justify-between gap-4">
 
           {/* Logo */}
-          <h1 className="text-2xl md:text-3xl font-bold shrink-0">
+          <Link href="/" className="text-2xl md:text-3xl font-bold shrink-0">
             Whatbytes
-          </h1>
+          </Link>
 
           {/* Search Bar */}
           <div className="hidden sm:flex items-center bg-white rounded-lg px-4 py-2.5 w-full max-w-[600px]">
-
             <input
               type="text"
               placeholder="Search for products..."
@@ -43,42 +44,25 @@ export default function Header() {
                 <path d="m16 16 4 4" />
               </svg>
             </button>
-
-           
-
           </div>
 
           {/* Cart */}
-          <button className="relative flex items-center gap-2 bg-blue-950 hover:bg-blue-900 px-4 py-2.5 rounded-lg shrink-0">
-
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth="1.8"
-              stroke="currentColor"
-              className="w-6 h-6"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M3 3h2l2 12h11l3-8H6"
-              />
-              <circle cx="9" cy="19" r="1" />
-              <circle cx="17" cy="19" r="1" />
-            </svg>
+          <Link
+            href="/cart"
+            className="relative flex items-center gap-2 bg-blue-950 hover:bg-blue-900 px-4 py-2.5 rounded-lg shrink-0"
+          >
+            <ShoppingCart size={24} />
 
             <span className="text-sm font-semibold">Cart</span>
 
-            <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
-              0
+            <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs min-w-5 h-5 px-1 flex items-center justify-center rounded-full">
+              {totalItems}
             </span>
+          </Link>
 
-          </button>
-
-           {/* Profile Avatar */}
+          {/* Profile Avatar */}
           <button className="w-10 h-10 rounded-full bg-white text-blue-700 flex items-center justify-center hover:bg-gray-100">
-                <UserRound size={23} />
+            <UserRound size={23} />
           </button>
 
         </div>
