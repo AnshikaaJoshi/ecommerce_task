@@ -13,12 +13,14 @@ export function CartProvider({ children }) {
   useEffect(() => {
     try {
       const savedCart = localStorage.getItem("cart");
+
       if (savedCart) {
         setCart(JSON.parse(savedCart));
       }
     } catch (error) {
       console.error("Could not load cart:", error);
     }
+
     setIsLoaded(true);
   }, []);
 
@@ -30,7 +32,7 @@ export function CartProvider({ children }) {
   }, [cart, isLoaded]);
 
   // Add product to cart
-  const addToCart = (product) => {
+  const addToCart = (product, quantity = 1) => {
     const productId = product.id ?? product.title;
 
     setCart((prevCart) => {
@@ -41,43 +43,55 @@ export function CartProvider({ children }) {
       if (existing) {
         return prevCart.map((item) =>
           item.id === productId
-            ? { ...item, quantity: item.quantity + 1 }
+            ? {
+                ...item,
+                quantity: item.quantity + quantity,
+              }
             : item
         );
       }
 
       return [
         ...prevCart,
-        { ...product, id: productId, quantity: 1 },
+        {
+          ...product,
+          id: productId,
+          quantity,
+        },
       ];
     });
   };
 
-  // Update quantity
+  // Update product quantity
   const updateQuantity = (id, quantity) => {
     if (quantity < 1) return;
 
     setCart((prevCart) =>
       prevCart.map((item) =>
-        item.id === id ? { ...item, quantity } : item
+        item.id === id
+          ? { ...item, quantity }
+          : item
       )
     );
   };
 
-  // Remove product
+  // Remove product from cart
   const removeFromCart = (id) => {
     setCart((prevCart) =>
       prevCart.filter((item) => item.id !== id)
     );
   };
 
+  // Calculate total items
   const totalItems = cart.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
+  // Calculate total price
   const totalPrice = cart.reduce(
-    (total, item) => total + Number(item.price) * item.quantity,
+    (total, item) =>
+      total + Number(item.price) * item.quantity,
     0
   );
 
@@ -97,6 +111,7 @@ export function CartProvider({ children }) {
   );
 }
 
+// Custom hook
 export function useCart() {
   const context = useContext(CartContext);
 
