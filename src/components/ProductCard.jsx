@@ -1,6 +1,9 @@
+"use client";
 import Link from "next/link";
+import { useCart } from "@/context/CartContext";
 
 export default function ProductCard({ product }) {
+    const { addToCart } = useCart();
   return (
     <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-md transition">
 
@@ -36,9 +39,19 @@ export default function ProductCard({ product }) {
         </span>
       </div>
 
-      <button className="w-full bg-blue-700 hover:bg-blue-800 text-white py-2.5 rounded-lg mt-4 text-sm font-semibold transition">
-        Add to Cart
-      </button>
+      <button
+  onClick={() =>
+    addToCart({
+      ...product,
+      title: product.name,
+      image: product.image,
+      price: product.price,
+    })
+  }
+  className="w-full bg-blue-700 hover:bg-blue-800 text-white py-2.5 rounded-lg mt-4 text-sm font-semibold transition"
+>
+  Add to Cart
+</button>
     </div>
   );
 }
