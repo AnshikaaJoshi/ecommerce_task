@@ -7,9 +7,10 @@ export default function FeaturedProductCard({ product }) {
 
   return (
     <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-md transition w-full min-w-0 overflow-hidden">
-      {/* Product Image */}
+      
+      {/* Photo - Mobile pe 180px, Desktop pe 200px */}
       <Link href={`/product/${product.id}`}>
-        <div className="w-full h-[200px] overflow-hidden bg-white rounded-lg">
+        <div className="w-full h-[180px] sm:h-[200px] overflow-hidden bg-white rounded-lg">
           <img
             src={product.image}
             alt={product.name}
@@ -26,13 +27,14 @@ export default function FeaturedProductCard({ product }) {
         <span className="text-sm text-gray-500">{product.brand}</span>
       </div>
 
-      {/* Product Details */}
+      {/* Name */}
       <Link href={`/product/${product.id}`}>
         <h3 className="text-base font-semibold text-gray-800 mt-2 hover:text-blue-700">
           {product.name}
         </h3>
       </Link>
 
+      {/* Price + Rating */}
       <div className="flex items-center justify-between mt-3">
         <span className="text-lg font-bold text-blue-700">
           ₹{product.price}
@@ -42,6 +44,7 @@ export default function FeaturedProductCard({ product }) {
         </span>
       </div>
 
+      {/* Button */}
       <button
         onClick={() =>
           addToCart({

@@ -3,13 +3,14 @@ import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 
 export default function ProductCard({ product }) {
-    const { addToCart } = useCart();
+  const { addToCart } = useCart();
+
   return (
     <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-md transition w-full min-w-0 overflow-hidden">
-
-      {/* Product Image */}
+      
+      {/* Photo - Mobile pe 180px, Desktop pe 200px */}
       <Link href={`/product/${product.id}`}>
-        <div className="w-full h-[200px] overflow-hidden bg-white rounded-lg">
+        <div className="w-full h-[180px] sm:h-[200px] overflow-hidden bg-white rounded-lg">
           <img
             src={product.image}
             alt={product.name}
@@ -18,40 +19,40 @@ export default function ProductCard({ product }) {
         </div>
       </Link>
 
-      {/* Product Details */}
+      {/* Brand */}
+      <p className="text-sm text-gray-500 mt-3">{product.brand}</p>
+
+      {/* Name */}
       <Link href={`/product/${product.id}`}>
-        <h3 className="text-base font-semibold text-gray-800 mt-2 hover:text-blue-700">
+        <h3 className="text-base font-semibold text-gray-800 mt-1 hover:text-blue-700">
           {product.name}
         </h3>
       </Link>
 
-      <p className="text-sm text-gray-500 mt-1">
-        {product.brand}
-      </p>
-
+      {/* Price + Rating */}
       <div className="flex items-center justify-between mt-3">
         <span className="text-lg font-bold text-blue-700">
           ₹{product.price}
         </span>
-
         <span className="text-sm text-yellow-600">
           ★ {product.rating}
         </span>
       </div>
 
+      {/* Button */}
       <button
-  onClick={() =>
-    addToCart({
-      ...product,
-      title: product.name,
-      image: product.image,
-      price: product.price,
-    })
-  }
-  className="w-full bg-blue-700 hover:bg-blue-800 text-white py-2.5 rounded-lg mt-4 text-sm font-semibold transition"
->
-  Add to Cart
-</button>
+        onClick={() =>
+          addToCart({
+            ...product,
+            title: product.name,
+            image: product.image,
+            price: product.price,
+          })
+        }
+        className="w-full bg-blue-700 hover:bg-blue-800 text-white py-2.5 rounded-lg mt-4 text-sm font-semibold transition"
+      >
+        Add to Cart
+      </button>
     </div>
   );
 }
