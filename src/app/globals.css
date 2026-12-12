@@ -19,8 +19,46 @@
   }
 }
 
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+/* FINAL FIX - Mobile pe sab kuch stack ho jayega */
+@media (max-width: 1023px) {
+  /* Bahar wala flex jo Sidebar + Products ko side-by-side rakh raha tha */
+  .flex {
+    flex-wrap: wrap !important;
+  }
+
+  /* Koi bhi cheez apni fixed width se bahar na nikle */
+    * {
+    min-width: 0 !important;
+  }
+
+  /* Grid zabardasti 1 column */
+  .product-grid {
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+  }
+}
+
+/* MOBILE FINAL FIX - Tailwind ko bypass karke zabardasti 1 column */
+@media (max-width: 639px) {
+  .product-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+  .product-grid > * {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
 }
