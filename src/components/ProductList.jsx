@@ -1,10 +1,23 @@
-
 import ProductCard from "./ProductCard";
 import FeaturedProductCard from "./FeaturedProductCard";
-import { products } from "@/data/products";
 
-export default function ProductList() {
-  // Separate featured product
+export default function ProductList({ products }) {
+
+  // Agar koi product hi na mile to ye dikhao
+  if (!products || products.length === 0) {
+    return (
+      <div className="text-center py-16">
+        <p className="text-lg font-semibold text-gray-700">
+          No products found
+        </p>
+        <p className="text-sm text-gray-500 mt-1">
+          Try a different search or clear filters
+        </p>
+      </div>
+    );
+  }
+
+  // Separate featured product - ab filtered list se hi dhoondhega
   const featuredProduct = products.find(
     (product) => product.featured
   );
