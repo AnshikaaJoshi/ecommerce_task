@@ -9,15 +9,16 @@ export default function ProductCard({ product }) {
     <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-md transition w-full min-w-0 overflow-hidden">
       
       {/* Photo - Mobile pe 180px, Desktop pe 200px */}
-      <Link href={`/product/${product.id}`}>
-        <div className="w-full h-[180px] sm:h-[200px] overflow-hidden bg-white rounded-lg">
-          <img
-            src={product.image}
-            alt={product.name}
-            className="w-full h-full object-cover"
-          />
-        </div>
-      </Link>
+      {/* Photo - ab kategi nahi */}
+<Link href={`/product/${product.id}`}>
+  <div className="w-full h-[200px] sm:h-[200px] overflow-hidden bg-white rounded-lg flex items-center justify-center p-2">
+    <img
+      src={product.image}
+      alt={product.name}
+      className="w-full h-full object-contain"
+    />
+  </div>
+</Link>
 
       {/* Brand */}
       <p className="text-sm text-gray-500 mt-3">{product.brand}</p>

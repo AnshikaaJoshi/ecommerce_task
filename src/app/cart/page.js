@@ -51,7 +51,7 @@ export default function CartPage() {
               key={item.id}
               className="flex flex-col sm:flex-row gap-5 border rounded-xl p-4"
             >
-              <div className="relative w-full sm:w-36 h-36 bg-gray-100 rounded-lg overflow-hidden shrink-0">
+              <div className="relative w-full sm:w-36 h-36 bg-white rounded-lg overflow-hidden shrink-0">
                 {item.image && (
                   <Image
                     src={item.image}
