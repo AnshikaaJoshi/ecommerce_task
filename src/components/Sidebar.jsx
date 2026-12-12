@@ -44,7 +44,7 @@ export default function Sidebar({
   };
 
   return (
-    <aside className="w-full md:w-[230px] lg:w-[260px] xl:w-[280px] shrink-0">
+    <aside className="w-full lg:w-[260px] xl:w-[280px] shrink-0">
       <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
 
         {/* Heading */}

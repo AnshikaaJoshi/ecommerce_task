@@ -175,7 +175,7 @@ export default function ProductSection({ search }) {
   });
 
   return (
-    <div className="flex flex-col md:flex-row gap-6 lg:gap-8 w-full min-w-0 overflow-hidden">
+    <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 w-full min-w-0">
 
       <Sidebar
         selectedCategories={selectedCategories}
