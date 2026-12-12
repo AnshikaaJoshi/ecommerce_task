@@ -30,26 +30,8 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
-/* FINAL FIX - Mobile pe sab kuch stack ho jayega */
-@media (max-width: 1023px) {
-  /* Bahar wala flex jo Sidebar + Products ko side-by-side rakh raha tha */
-  .flex {
-    flex-wrap: wrap !important;
-  }
 
-  /* Koi bhi cheez apni fixed width se bahar na nikle */
-    * {
-    min-width: 0 !important;
-  }
-
-  /* Grid zabardasti 1 column */
-  .product-grid {
-    grid-template-columns: 1fr !important;
-    width: 100% !important;
-  }
-}
-
-/* MOBILE FINAL FIX - Tailwind ko bypass karke zabardasti 1 column */
+/* MOBILE FINAL FIX - sirf mobile ke liye 1 column */
 @media (max-width: 639px) {
   .product-grid {
     display: flex !important;
