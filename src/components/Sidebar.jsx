@@ -3,18 +3,20 @@
 
 import { useState } from "react";
 
-export default function Sidebar() {
-
-  const [selectedCategories, setSelectedCategories] = useState([]);
+export default function Sidebar({
+  selectedCategories,
+  setSelectedCategories,
+  maxPrice,
+  setMaxPrice,
+}) {
   const [selectedBrands, setSelectedBrands] = useState([]);
-  const [price, setPrice] = useState(1000);
 
   const categories = [
     "Electronics",
     "Clothing",
     "Footwear",
     "Accessories",
-    "Home & Living"
+    "Home & Living",
   ];
 
   const brands = [
@@ -22,7 +24,7 @@ export default function Sidebar() {
     "Samsung",
     "Nike",
     "Adidas",
-    "Sony"
+    "Sony",
   ];
 
   const handleCategory = (category) => {
@@ -44,17 +46,15 @@ export default function Sidebar() {
   const clearFilters = () => {
     setSelectedCategories([]);
     setSelectedBrands([]);
-    setPrice(1000);
+    setMaxPrice(60000);
   };
 
   return (
     <aside className="w-full md:w-[230px] lg:w-[260px] xl:w-[280px] shrink-0">
-
       <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
 
         {/* Heading */}
         <div className="flex items-center justify-between mb-6">
-
           <h2 className="text-xl font-bold text-gray-800">
             Filters
           </h2>
@@ -65,24 +65,20 @@ export default function Sidebar() {
           >
             Clear All
           </button>
-
         </div>
 
         {/* Category */}
         <div className="mb-7">
-
           <h3 className="font-semibold text-gray-800 mb-4">
             Category
           </h3>
 
           <div className="flex flex-col gap-3">
-
             {categories.map((category) => (
               <label
                 key={category}
                 className="flex items-center gap-3 text-sm text-gray-600 cursor-pointer"
               >
-
                 <input
                   type="checkbox"
                   checked={selectedCategories.includes(category)}
@@ -91,10 +87,8 @@ export default function Sidebar() {
                 />
 
                 {category}
-
               </label>
             ))}
-
           </div>
         </div>
 
@@ -102,7 +96,6 @@ export default function Sidebar() {
 
         {/* Price Range */}
         <div className="mb-7">
-
           <h3 className="font-semibold text-gray-800 mb-4">
             Price Range
           </h3>
@@ -110,39 +103,36 @@ export default function Sidebar() {
           <input
             type="range"
             min="0"
-            max="10000"
+            max="60000"
             step="100"
-            value={price}
-            onChange={(e) => setPrice(Number(e.target.value))}
+            value={maxPrice}
+            onChange={(e) => setMaxPrice(Number(e.target.value))}
             className="w-full accent-blue-600 cursor-pointer"
           />
 
           <div className="flex justify-between text-sm text-gray-600 mt-2">
             <span>₹0</span>
+
             <span className="font-semibold text-gray-800">
-              ₹{price}
+              ₹{maxPrice}
             </span>
           </div>
-
         </div>
 
         <hr className="border-gray-200 mb-6" />
 
         {/* Brand */}
         <div>
-
           <h3 className="font-semibold text-gray-800 mb-4">
             Brand
           </h3>
 
           <div className="flex flex-col gap-3">
-
             {brands.map((brand) => (
               <label
                 key={brand}
                 className="flex items-center gap-3 text-sm text-gray-600 cursor-pointer"
               >
-
                 <input
                   type="checkbox"
                   checked={selectedBrands.includes(brand)}
@@ -151,16 +141,12 @@ export default function Sidebar() {
                 />
 
                 {brand}
-
               </label>
             ))}
-
           </div>
-
         </div>
 
       </div>
-
     </aside>
   );
 }
