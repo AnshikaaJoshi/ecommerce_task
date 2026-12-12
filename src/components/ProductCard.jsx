@@ -5,7 +5,7 @@ import { useCart } from "@/context/CartContext";
 export default function ProductCard({ product }) {
     const { addToCart } = useCart();
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-md transition">
+    <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-md transition w-full min-w-0 overflow-hidden">
 
       {/* Product Image */}
       <Link href={`/product/${product.id}`}>

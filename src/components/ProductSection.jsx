@@ -175,7 +175,7 @@ export default function ProductSection({ search }) {
   });
 
   return (
-    <div className="flex flex-col md:flex-row gap-6 lg:gap-8">
+    <div className="flex flex-col md:flex-row gap-6 lg:gap-8 w-full min-w-0 overflow-hidden">
 
       <Sidebar
         selectedCategories={selectedCategories}
@@ -187,7 +187,7 @@ export default function ProductSection({ search }) {
         onClearFilters={clearFilters}
       />
 
-      <section className="flex-1 min-w-0">
+      <section className="flex-1 min-w-0 w-full">
         <div className="mb-6">
           <h2 className="text-2xl font-bold text-gray-800">
             All Products
