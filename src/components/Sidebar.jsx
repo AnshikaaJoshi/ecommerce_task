@@ -1,16 +1,13 @@
-
 "use client";
-
-import { useState } from "react";
 
 export default function Sidebar({
   selectedCategories,
   setSelectedCategories,
+  selectedBrands,
+  setSelectedBrands,
   maxPrice,
   setMaxPrice,
 }) {
-  const [selectedBrands, setSelectedBrands] = useState([]);
-
   const categories = [
     "Electronics",
     "Clothing",
@@ -25,6 +22,8 @@ export default function Sidebar({
     "Nike",
     "Adidas",
     "Sony",
+    "Canon",
+    "Ray-Ban",
   ];
 
   const handleCategory = (category) => {
@@ -52,13 +51,9 @@ export default function Sidebar({
   return (
     <aside className="w-full md:w-[230px] lg:w-[260px] xl:w-[280px] shrink-0">
       <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
-
         {/* Heading */}
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-bold text-gray-800">
-            Filters
-          </h2>
-
+          <h2 className="text-xl font-bold text-gray-800">Filters</h2>
           <button
             onClick={clearFilters}
             className="text-sm text-blue-600 hover:underline"
@@ -69,10 +64,7 @@ export default function Sidebar({
 
         {/* Category */}
         <div className="mb-7">
-          <h3 className="font-semibold text-gray-800 mb-4">
-            Category
-          </h3>
-
+          <h3 className="font-semibold text-gray-800 mb-4">Category</h3>
           <div className="flex flex-col gap-3">
             {categories.map((category) => (
               <label
@@ -85,7 +77,6 @@ export default function Sidebar({
                   onChange={() => handleCategory(category)}
                   className="w-4 h-4 accent-blue-600"
                 />
-
                 {category}
               </label>
             ))}
@@ -96,10 +87,7 @@ export default function Sidebar({
 
         {/* Price Range */}
         <div className="mb-7">
-          <h3 className="font-semibold text-gray-800 mb-4">
-            Price Range
-          </h3>
-
+          <h3 className="font-semibold text-gray-800 mb-4">Price Range</h3>
           <input
             type="range"
             min="0"
@@ -109,13 +97,9 @@ export default function Sidebar({
             onChange={(e) => setMaxPrice(Number(e.target.value))}
             className="w-full accent-blue-600 cursor-pointer"
           />
-
           <div className="flex justify-between text-sm text-gray-600 mt-2">
             <span>₹0</span>
-
-            <span className="font-semibold text-gray-800">
-              ₹{maxPrice}
-            </span>
+            <span className="font-semibold text-gray-800">₹{maxPrice}</span>
           </div>
         </div>
 
@@ -123,10 +107,7 @@ export default function Sidebar({
 
         {/* Brand */}
         <div>
-          <h3 className="font-semibold text-gray-800 mb-4">
-            Brand
-          </h3>
-
+          <h3 className="font-semibold text-gray-800 mb-4">Brand</h3>
           <div className="flex flex-col gap-3">
             {brands.map((brand) => (
               <label
@@ -139,13 +120,11 @@ export default function Sidebar({
                   onChange={() => handleBrand(brand)}
                   className="w-4 h-4 accent-blue-600"
                 />
-
                 {brand}
               </label>
             ))}
           </div>
         </div>
-
       </div>
     </aside>
   );
