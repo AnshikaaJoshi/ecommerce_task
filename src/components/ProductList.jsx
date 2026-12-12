@@ -2,8 +2,6 @@ import ProductCard from "./ProductCard";
 import FeaturedProductCard from "./FeaturedProductCard";
 
 export default function ProductList({ products }) {
-
-  // Agar koi product hi na mile to ye dikhao
   if (!products || products.length === 0) {
     return (
       <div className="text-center py-16 w-full">
@@ -17,35 +15,18 @@ export default function ProductList({ products }) {
     );
   }
 
-  // Separate featured product - ab filtered list se hi dhoondhega
-  const featuredProduct = products.find(
-    (product) => product.featured
-  );
-
-  // Get remaining products
-  const regularProducts = products.filter(
-    (product) => !product.featured
-  );
+  const featuredProduct = products.find((product) => product.featured);
+  const regularProducts = products.filter((product) => !product.featured);
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full min-w-0">
-
-      {/* Normal Product Cards */}
+    <div className="product-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full min-w-0">
       {regularProducts.map((product) => (
-        <ProductCard
-          key={product.id}
-          product={product}
-        />
+        <ProductCard key={product.id} product={product} />
       ))}
 
-      {/* Featured Product Card */}
       {featuredProduct && (
-        <FeaturedProductCard
-          key={featuredProduct.id}
-          product={featuredProduct}
-        />
+        <FeaturedProductCard key={featuredProduct.id} product={featuredProduct} />
       )}
-
     </div>
   );
 }

@@ -1,59 +1,60 @@
+"use client";
+import Link from "next/link";
+import { useCart } from "@/context/CartContext";
 
 export default function FeaturedProductCard({ product }) {
+  const { addToCart } = useCart();
+
   return (
-    <div className="col-span-2 bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition">
-
-      <div className="flex flex-col sm:flex-row items-center gap-5">
-
-        {/* Product Image */}
-        <div className="w-full sm:w-1/2 h-48 overflow-hidden">
-  <img
-    src={product.image}
-    alt={product.name}
-    className="w-full h-full object-contain scale-125"
-  />
-</div>
-
-        {/* Product Details */}
-        <div className="flex-1 w-full">
-
-          <span className="text-xs font-semibold text-blue-700 uppercase">
-            Featured Product
-          </span>
-
-          <h2 className="text-xl font-bold text-gray-800 mt-2">
-            {product.name}
-          </h2>
-
-          <p className="text-sm text-gray-500 mt-1">
-            {product.brand}
-          </p>
-
-          <p className="text-2xl font-bold text-blue-700 mt-3">
-            ₹{product.price}
-          </p>
-
-          <div className="text-yellow-500 mt-2">
-            ★★★★★
-            <span className="text-gray-500 text-sm ml-2">
-              {product.rating}/5
-            </span>
-          </div>
-
-          <p className="text-sm text-gray-600 mt-3">
-            {product.description}
-          </p>
-
-          <p className="text-sm text-gray-500 mt-2">
-            Category: {product.category}
-          </p>
-
-          <button className="w-full bg-blue-700 hover:bg-blue-800 text-white py-2.5 rounded-lg mt-4 text-sm font-semibold transition">
-            Add to Cart
-          </button>
-
+    <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-md transition w-full min-w-0 overflow-hidden">
+      {/* Product Image */}
+      <Link href={`/product/${product.id}`}>
+        <div className="w-full h-[200px] overflow-hidden bg-white rounded-lg">
+          <img
+            src={product.image}
+            alt={product.name}
+            className="w-full h-full object-cover"
+          />
         </div>
+      </Link>
+
+      {/* Featured Badge + Brand */}
+      <div className="flex items-center gap-2 mt-3">
+        <span className="text-xs font-semibold bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">
+          ★ Featured
+        </span>
+        <span className="text-sm text-gray-500">{product.brand}</span>
       </div>
+
+      {/* Product Details */}
+      <Link href={`/product/${product.id}`}>
+        <h3 className="text-base font-semibold text-gray-800 mt-2 hover:text-blue-700">
+          {product.name}
+        </h3>
+      </Link>
+
+      <div className="flex items-center justify-between mt-3">
+        <span className="text-lg font-bold text-blue-700">
+          ₹{product.price}
+        </span>
+        <span className="text-sm text-yellow-600">
+          ★ {product.rating}
+        </span>
+      </div>
+
+      <button
+        onClick={() =>
+          addToCart({
+            ...product,
+            title: product.name,
+            image: product.image,
+            price: product.price,
+          })
+        }
+        className="w-full bg-blue-700 hover:bg-blue-800 text-white py-2.5 rounded-lg mt-4 text-sm font-semibold transition"
+      >
+        Add to Cart
+      </button>
     </div>
   );
 }
