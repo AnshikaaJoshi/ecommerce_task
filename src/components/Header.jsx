@@ -1,13 +1,11 @@
 
 "use client";
 
-import { useState } from "react";
 import { ShoppingCart, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 
-export default function Header() {
-  const [search, setSearch] = useState("");
+export default function Header({ search, setSearch }) {
   const { totalItems } = useCart();
 
   return (
@@ -21,7 +19,7 @@ export default function Header() {
             Whatbytes
           </Link>
 
-          {/* Search Bar */}
+          {/* Desktop Search */}
           <div className="hidden sm:flex items-center bg-white rounded-lg px-4 py-2.5 w-full max-w-[600px]">
             <input
               type="text"
@@ -31,7 +29,7 @@ export default function Header() {
               className="w-full text-gray-800 outline-none text-sm"
             />
 
-            <button className="text-blue-700 ml-2">
+            <button type="button" className="text-blue-700 ml-2">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -52,7 +50,6 @@ export default function Header() {
             className="relative flex items-center gap-2 bg-blue-950 hover:bg-blue-900 px-4 py-2.5 rounded-lg shrink-0"
           >
             <ShoppingCart size={24} />
-
             <span className="text-sm font-semibold">Cart</span>
 
             <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs min-w-5 h-5 px-1 flex items-center justify-center rounded-full">
@@ -60,7 +57,7 @@ export default function Header() {
             </span>
           </Link>
 
-          {/* Profile Avatar */}
+          {/* Profile */}
           <button className="w-10 h-10 rounded-full bg-white text-blue-700 flex items-center justify-center hover:bg-gray-100">
             <UserRound size={23} />
           </button>

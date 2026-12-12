@@ -9,16 +9,20 @@ import { products } from "@/data/products";
 export default function ProductSection() {
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [maxPrice, setMaxPrice] = useState(60000);
+  const [search, setSearch] = useState("");
 
-  // Apply category and price filters
+  // Apply search, category and price filters
   const filteredProducts = products.filter((product) => {
+    const matchesSearch =
+      product.name.toLowerCase().includes(search.toLowerCase());
+
     const matchesCategory =
       selectedCategories.length === 0 ||
       selectedCategories.includes(product.category);
 
     const matchesPrice = product.price <= maxPrice;
 
-    return matchesCategory && matchesPrice;
+    return matchesSearch && matchesCategory && matchesPrice;
   });
 
   return (
@@ -32,6 +36,7 @@ export default function ProductSection() {
       />
 
       <section className="flex-1 min-w-0">
+
         <div className="mb-6">
           <h2 className="text-2xl font-bold text-gray-800">
             All Products
@@ -41,14 +46,23 @@ export default function ProductSection() {
             Explore our latest collection
           </p>
 
-          <p className="text-sm text-gray-500 mt-2">
+          {/* Search Input */}
+          <input
+            type="text"
+            placeholder="Search products..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full mt-4 px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500"
+          />
+
+          <p className="text-sm text-gray-500 mt-3">
             Showing {filteredProducts.length} products
           </p>
         </div>
 
         <ProductList products={filteredProducts} />
-      </section>
 
+      </section>
     </div>
   );
 }
